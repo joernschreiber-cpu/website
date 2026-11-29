@@ -148,6 +148,11 @@
 
 .fb-gallery-tab.active {
     color: #000;
+    padding-left: 20px;
+    background-image: url(gfx/35mm/icons/icon-film.svg);
+    background-size: 16px auto;
+    background-position-y: center;
+    background-repeat: no-repeat;
 }
 
 .fb-gallery-content {
