@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irregular Verbs Trainer – Seiten 292 & 293</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        petrol: {
+                            50: '#f0f9fa',
+                            100: '#d9f0f3',
+                            200: '#b7e1e8',
+                            300: '#85cad7',
+                            400: '#4da9bd',
+                            500: '#328da2',
+                            600: '#2a7288',
+                            700: '#275d70',
+                            800: '#274e5d',
+                            900: '#24424f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 3D Flip Card Styling */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        /* Smooth transitions */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Scrollbar for Table */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-petrol-200 selection:text-petrol-900">
+
+    <!-- Header & Gamification Bar -->
+    <header class="bg-gradient-to-r from-petrol-800 via-petrol-700 to-petrol-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 sm:py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <!-- Title & Textbook Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl px-3 py-1.5 flex items-center justify-center font-extrabold text-xl tracking-tight shadow-inner">
+                        W
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight">Irregular Verbs</h1>
+                            <span class="text-xs font-semibold bg-petrol-900/60 text-petrol-100 px-2.5 py-0.5 rounded-full border border-petrol-400/30">
+                                S. 292–293
+                            </span>
+                        </div>
+                        <p class="text-xs text-petrol-100/90 hidden sm:block">83 unregelmäßige Verben trainieren, meistern & nachschlagen</p>
+                    </div>
+                </div>
+
+                <!-- Stats Pills -->
+                <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3">
+                    <!-- Streak -->
+                    <div class="flex items-center gap-1.5 bg-petrol-900/50 border border-white/15 rounded-xl px-3 py-1.5" title="Aktuelle Serie richtiger Antworten">
+                        <span class="text-amber-400 text-base">🔥</span>
+                        <div class="leading-none">
+                            <span id="stat-streak" class="font-bold text-sm sm:text-base">0</span>
+                            <span class="text-[11px] text-petrol-200 block sm:inline sm:ml-1">Serie</span>
+                        </div>
+                    </div>
+
+                    <!-- Points -->
+                    <div class="flex items-center gap-1.5 bg-petrol-900/50 border border-white/15 rounded-xl px-3 py-1.5" title="Gesammelte Punkte">
+                        <span class="text-yellow-300 text-base">⭐</span>
+                        <div class="leading-none">
+                            <span id="stat-points" class="font-bold text-sm sm:text-base">0</span>
+                            <span class="text-[11px] text-petrol-200 block sm:inline sm:ml-1">Punkte</span>
+                        </div>
+                    </div>
+
+                    <!-- Mastered Progress -->
+                    <div class="flex items-center gap-2 bg-petrol-900/50 border border-white/15 rounded-xl px-3 py-1.5" title="Gemeisterte Verben">
+                        <span class="text-emerald-300 text-base">🏆</span>
+                        <div class="leading-none">
+                            <span id="stat-mastered" class="font-bold text-sm sm:text-base">0</span><span class="text-xs text-petrol-200">/83</span>
+                        </div>
+                    </div>
+
+                    <!-- Reset Button -->
+                    <button onclick="openResetModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-petrol-100 hover:text-white transition" title="Lernstand zurücksetzen">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overall Progress Bar -->
+            <div class="mt-3 bg-petrol-950/50 rounded-full h-1.5 overflow-hidden">
+                <div id="overall-progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-300 h-full transition-all duration-500 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+
+        <!-- Navigation Tabs & Global Filter Bar -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Mode Tabs -->
+            <nav class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl" role="tablist">
+                <button id="tab-trainer" onclick="switchMode('trainer')" class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-petrol-700 shadow-sm">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    <span>Lückentext</span>
+                </button>
+                <button id="tab-flashcards" onclick="switchMode('flashcards')" class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                    <span>Karteikarten</span>
+                </button>
+                <button id="tab-table" onclick="switchMode('table')" class="tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>Tabelle</span>
+                </button>
+            </nav>
+
+            <!-- Scope Filter -->
+            <div class="flex flex-wrap items-center gap-2">
+                <label for="scope-select" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Auswahl:</label>
+                <select id="scope-select" onchange="changeScope(this.value)" class="flex-1 sm:flex-initial bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-petrol-500 focus:border-petrol-500 cursor-pointer">
+                    <option value="all">Alle 83 Verben (S. 292–293)</option>
+                    <option value="292">Seite 292 (be – know | 41 Verben)</option>
+                    <option value="293">Seite 293 (lead – write | 42 Verben)</option>
+                    <option value="unsure">Nur unsichere / markierte Verben (<span id="unsure-count-opt">0</span>)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ==================== MODE 1: LÜCKENTEXT-TRAINER ==================== -->
+        <section id="view-trainer" class="fade-in flex flex-col gap-5">
+            <!-- Difficulty / Direction Sub-bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modus:</span>
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                        <button id="dir-standard" onclick="setTrainerDirection('standard')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-petrol-700 shadow-sm transition">
+                            Standard (Past-Formen)
+                        </button>
+                        <button id="dir-pro" onclick="setTrainerDirection('pro')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                            Profi (Alle 3 Formen)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500">
+                    <span id="trainer-pool-info" class="font-medium bg-petrol-50 text-petrol-700 px-2.5 py-1 rounded-lg border border-petrol-200/60">
+                        Pool: 83 Verben
+                    </span>
+                    <button onclick="toggleMarkCurrentVerb()" id="trainer-star-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-amber-50 hover:border-amber-300 transition font-medium text-slate-600" title="Verb als unsicher markieren">
+                        <span id="trainer-star-icon" class="text-base">☆</span>
+                        <span>Merken</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trainer Card -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden">
+                <!-- Card Top Banner -->
+                <div class="bg-petrol-50/70 border-b border-petrol-100 px-5 py-3 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span id="trainer-page-badge" class="text-xs font-bold uppercase tracking-wider bg-petrol-600 text-white px-2.5 py-0.5 rounded-md">
+                            Seite 292
+                        </span>
+                        <span id="trainer-verb-status" class="text-xs font-medium text-slate-500"></span>
+                    </div>
+                    <button onclick="speakCurrentTrainerVerb()" class="flex items-center gap-1.5 text-xs font-semibold text-petrol-700 hover:text-petrol-900 bg-white hover:bg-petrol-100/60 border border-petrol-200 px-3 py-1.5 rounded-xl transition shadow-xs" title="Englische Formen vorlesen">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                        <span>Anhören</span>
+                    </button>
+                </div>
+
+                <!-- Prompt & Input Form -->
+                <div class="p-6 sm:p-8">
+                    <!-- German Meaning Prompt -->
+                    <div class="text-center mb-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-petrol-600 block mb-1">Deutsche Bedeutung</span>
+                        <h2 id="trainer-german" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            sein
+                        </h2>
+                    </div>
+
+                    <!-- 3 Verb Columns Form -->
+                    <form id="trainer-form" onsubmit="handleTrainerSubmit(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                        <!-- Column 1: Infinitive -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="input-infinitive" class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Infinitive</label>
+                                <button type="button" onclick="speakField('infinitive')" class="text-slate-400 hover:text-petrol-600 p-0.5 transition" title="Infinitive vorlesen">
+                                    🔊
+                                </button>
+                            </div>
+                            <div id="box-infinitive" class="relative">
+                                <input type="text" id="input-infinitive" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                                    placeholder="z.B. to go"
+                                    class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-slate-50/50 text-base sm:text-lg font-semibold text-slate-800 focus:outline-none focus:border-petrol-500 focus:bg-white transition">
+                            </div>
+                            <p id="hint-infinitive" class="text-xs text-rose-600 font-semibold mt-1.5 hidden"></p>
+                        </div>
+
+                        <!-- Column 2: Simple Past -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="input-past" class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Simple Past</label>
+                                <button type="button" onclick="speakField('past')" class="text-slate-400 hover:text-petrol-600 p-0.5 transition" title="Simple Past vorlesen">
+                                    🔊
+                                </button>
+                            </div>
+                            <div id="box-past" class="relative">
+                                <input type="text" id="input-past" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                                    placeholder="2. Form eingeben..."
+                                    class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white text-base sm:text-lg font-semibold text-slate-800 focus:outline-none focus:border-petrol-500 transition">
+                            </div>
+                            <p id="hint-past" class="text-xs text-rose-600 font-semibold mt-1.5 hidden"></p>
+                        </div>
+
+                        <!-- Column 3: Past Participle -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="input-participle" class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Past Participle</label>
+                                <button type="button" onclick="speakField('participle')" class="text-slate-400 hover:text-petrol-600 p-0.5 transition" title="Past Participle vorlesen">
+                                    🔊
+                                </button>
+                            </div>
+                            <div id="box-participle" class="relative">
+                                <input type="text" id="input-participle" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                                    placeholder="3. Form eingeben..."
+                                    class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white text-base sm:text-lg font-semibold text-slate-800 focus:outline-none focus:border-petrol-500 transition">
+                            </div>
+                            <p id="hint-participle" class="text-xs text-rose-600 font-semibold mt-1.5 hidden"></p>
+                        </div>
+                    </form>
+
+                    <!-- Feedback Banner -->
+                    <div id="trainer-feedback" class="mt-6 hidden rounded-2xl p-4 border transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <span id="feedback-icon" class="text-2xl shrink-0">✅</span>
+                                <div>
+                                    <h3 id="feedback-title" class="font-bold text-base">Perfekt!</h3>
+                                    <p id="feedback-solution" class="text-sm mt-0.5 font-medium"></p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="speakCurrentTrainerVerb()" class="self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 text-xs font-bold border border-black/10 transition">
+                                <span>🔊</span>
+                                <span>Anhören</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="text-xs text-slate-400 flex items-center gap-2">
+                            <kbd class="px-2 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">Enter</kbd>
+                            <span>zum Prüfen &amp; Weitergehen</span>
+                        </div>
+                        <div class="flex items-center gap-3 w-full sm:w-auto">
+                            <button type="button" id="btn-skip" onclick="nextTrainerVerb()" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition">
+                                Überspringen
+                            </button>
+                            <button type="button" id="btn-check" onclick="checkTrainerAnswer()" class="flex-1 sm:flex-initial px-7 py-3 rounded-xl bg-petrol-600 hover:bg-petrol-700 text-white font-bold text-sm shadow-md shadow-petrol-600/20 transition">
+                                Überprüfen
+                            </button>
+                            <button type="button" id="btn-next" onclick="nextTrainerVerb()" class="hidden flex-1 sm:flex-initial px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition">
+                                Nächstes Verb →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 2: KARTEIKARTEN (FLASHCARDS) ==================== -->
+        <section id="view-flashcards" class="hidden fade-in flex flex-col items-center gap-5">
+            <!-- Flashcard Controls Top -->
+            <div class="w-full bg-white rounded-2xl shadow-sm border border-slate-200/80 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span id="fc-counter" class="text-xs font-bold bg-petrol-50 text-petrol-700 px-3 py-1.5 rounded-xl border border-petrol-200/60">
+                        Karte 1 von 83
+                    </span>
+                    <button onclick="shuffleFlashcards()" class="text-xs font-semibold text-slate-600 hover:text-petrol-700 bg-slate-100 hover:bg-petrol-50 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                        <span>🔀</span>
+                        <span>Mischen</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                        <input type="checkbox" id="fc-english-first" onchange="renderFlashcard()" class="rounded text-petrol-600 focus:ring-petrol-500">
+                        <span>Englisch zuerst zeigen</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 3D Flip Card Container -->
+            <div class="w-full max-w-2xl perspective-1000">
+                <div id="flashcard-inner" onclick="flipFlashcard()" class="card-inner relative w-full min-h-[310px] sm:min-h-[340px] cursor-pointer transform-style-3d">
+                    
+                    <!-- FRONT SIDE -->
+                    <div class="backface-hidden absolute inset-0 bg-white rounded-3xl shadow-lg border border-slate-200/90 p-6 sm:p-10 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span id="fc-front-badge" class="text-xs font-bold uppercase tracking-wider bg-petrol-100 text-petrol-800 px-3 py-1 rounded-lg">
+                                Seite 292 • Deutsch
+                            </span>
+                            <span id="fc-front-star" class="text-xl text-amber-400"></span>
+                        </div>
+
+                        <div class="text-center my-auto py-4">
+                            <p id="fc-front-sub" class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Wie lauten die 3 Formen?</p>
+                            <h2 id="fc-front-text" class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                                sein
+                            </h2>
+                        </div>
+
+                        <div class="text-center">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol-600 bg-petrol-50 px-3.5 py-1.5 rounded-full">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                <span>Antippen oder Leertaste zum Umdrehen</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- BACK SIDE -->
+                    <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-petrol-800 to-petrol-900 text-white rounded-3xl shadow-xl border border-petrol-700 p-6 sm:p-10 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span id="fc-back-german" class="text-sm font-semibold text-petrol-200">
+                                sein
+                            </span>
+                            <button type="button" onclick="event.stopPropagation(); speakCurrentFlashcard()" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl border border-white/20 transition">
+                                <span>🔊</span>
+                                <span>Vorlesen</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 my-auto py-4">
+                            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3.5 text-center">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-petrol-200 block mb-1">Infinitive</span>
+                                <span id="fc-infinitive" class="text-lg sm:text-xl font-extrabold text-white">to be</span>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3.5 text-center">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-petrol-200 block mb-1">Simple Past</span>
+                                <span id="fc-past" class="text-lg sm:text-xl font-extrabold text-amber-300">was/were</span>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3.5 text-center">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-petrol-200 block mb-1">Past Participle</span>
+                                <span id="fc-participle" class="text-lg sm:text-xl font-extrabold text-emerald-300">been</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center text-xs text-petrol-200">
+                            Bewerte unten, wie sicher du das Verb kannst
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Spaced Repetition Rating Buttons -->
+            <div class="w-full max-w-2xl grid grid-cols-2 gap-3 sm:gap-4">
+                <button onclick="rateFlashcard(false)" class="flex items-center justify-center gap-2 bg-white hover:bg-rose-50 text-rose-700 border-2 border-rose-200 hover:border-rose-400 font-bold py-3.5 px-4 rounded-2xl shadow-xs transition">
+                    <span class="text-lg">🔄</span>
+                    <span>Noch unsicher (Wiederholen)</span>
+                </button>
+                <button onclick="rateFlashcard(true)" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md shadow-emerald-600/20 transition">
+                    <span class="text-lg">✅</span>
+                    <span>Kann ich sicher!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== MODE 3: NACHSCHLAGETABELLE ==================== -->
+        <section id="view-table" class="hidden fade-in flex flex-col gap-4">
+            <!-- Search & Filter Bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Verb suchen (Englisch oder Deutsch)..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-petrol-500">
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-2">
+                    <span id="table-count" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-2 rounded-xl">
+                        83 Verben
+                    </span>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-petrol-800 text-white text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-4 font-bold w-12 text-center">#</th>
+                                <th class="py-3.5 px-4 font-bold">Infinitive</th>
+                                <th class="py-3.5 px-4 font-bold">Simple Past</th>
+                                <th class="py-3.5 px-4 font-bold">Past Participle</th>
+                                <th class="py-3.5 px-4 font-bold">German</th>
+                                <th class="py-3.5 px-3 font-bold text-center w-24">Aktion</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verbs-table-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirmation Modal for Reset -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-xl">⚠️</div>
+                <h3 class="text-lg font-bold text-slate-900">Lernstand zurücksetzen?</h3>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Möchtest du wirklich alle gesammelten Punkte, deine Serie sowie alle markierten und gemeisterten Verben zurücksetzen?
+            </p>
+            <div class="flex items-center justify-end gap-3">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition">
+                    Abbrechen
+                </button>
+                <button onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md shadow-rose-600/20 transition">
+                    Ja, zurücksetzen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-4 py-5 text-center text-xs text-slate-400">
+        Irregular Verbs Trainer • Vollständige Wortliste Seiten 292–293 (83 Verben)
+    </footer>
+
+    <script>
+        /**
+         * Vollständige, exakte Liste aller 83 unregelmäßigen Verben aus dem Schulbuch (Seiten 292 & 293)
+         */
+        const VERBS_DATA = [
+            // Seite 292 (1 - 41)
+            { id: 1, page: 292, inf: "to be", past: "was/were", part: "been", de: "sein" },
+            { id: 2, page: 292, inf: "to become", past: "became", part: "become", de: "werden" },
+            { id: 3, page: 292, inf: "to begin", past: "began", part: "begun", de: "anfangen" },
+            { id: 4, page: 292, inf: "to bet", past: "bet", part: "bet", de: "wetten" },
+            { id: 5, page: 292, inf: "to bite", past: "bit", part: "bitten", de: "beißen" },
+            { id: 6, page: 292, inf: "to blow up", past: "blew up", part: "blown up", de: "in die Luft sprengen" },
+            { id: 7, page: 292, inf: "to break", past: "broke", part: "broken", de: "(zer)brechen" },
+            { id: 8, page: 292, inf: "to bring", past: "brought", part: "brought", de: "(mit)bringen" },
+            { id: 9, page: 292, inf: "to build", past: "built", part: "built", de: "bauen" },
+            { id: 10, page: 292, inf: "to burn", past: "burnt/burned", part: "burnt/burned", de: "(ab)brennen" },
+            { id: 11, page: 292, inf: "to buy", past: "bought", part: "bought", de: "kaufen" },
+            { id: 12, page: 292, inf: "to catch", past: "caught", part: "caught", de: "(auf)fangen" },
+            { id: 13, page: 292, inf: "to choose", past: "chose", part: "chosen", de: "(aus)wählen" },
+            { id: 14, page: 292, inf: "to come", past: "came", part: "come", de: "kommen" },
+            { id: 15, page: 292, inf: "to cost", past: "cost", part: "cost", de: "kosten" },
+            { id: 16, page: 292, inf: "to creep", past: "crept", part: "crept", de: "schleichen" },
+            { id: 17, page: 292, inf: "to cut", past: "cut", part: "cut", de: "schneiden" },
+            { id: 18, page: 292, inf: "to do", past: "did", part: "done", de: "machen; tun" },
+            { id: 19, page: 292, inf: "to draw", past: "drew", part: "drawn", de: "zeichnen" },
+            { id: 20, page: 292, inf: "to drink", past: "drank", part: "drunk", de: "trinken" },
+            { id: 21, page: 292, inf: "to drive", past: "drove", part: "driven", de: "fahren" },
+            { id: 22, page: 292, inf: "to eat", past: "ate", part: "eaten", de: "essen; fressen" },
+            { id: 23, page: 292, inf: "to fall", past: "fell", part: "fallen", de: "(um)fallen" },
+            { id: 24, page: 292, inf: "to feed", past: "fed", part: "fed", de: "(zu) essen geben; füttern" },
+            { id: 25, page: 292, inf: "to feel", past: "felt", part: "felt", de: "(sich) fühlen" },
+            { id: 26, page: 292, inf: "to fight", past: "fought", part: "fought", de: "(be)kämpfen" },
+            { id: 27, page: 292, inf: "to find", past: "found", part: "found", de: "finden" },
+            { id: 28, page: 292, inf: "to fly", past: "flew", part: "flown", de: "fliegen" },
+            { id: 29, page: 292, inf: "to forget", past: "forgot", part: "forgotten", de: "vergessen" },
+            { id: 30, page: 292, inf: "to get", past: "got", part: "got/gotten", de: "bekommen" },
+            { id: 31, page: 292, inf: "to give", past: "gave", part: "given", de: "geben" },
+            { id: 32, page: 292, inf: "to go", past: "went", part: "gone", de: "fahren; gehen" },
+            { id: 33, page: 292, inf: "to hang up", past: "hung up", part: "hung up", de: "aufhängen" },
+            { id: 34, page: 292, inf: "to have", past: "had", part: "had", de: "haben" },
+            { id: 35, page: 292, inf: "to hear", past: "heard", part: "heard", de: "hören" },
+            { id: 36, page: 292, inf: "to hide", past: "hid", part: "hidden", de: "(sich) verstecken" },
+            { id: 37, page: 292, inf: "to hold", past: "held", part: "held", de: "halten" },
+            { id: 38, page: 292, inf: "to hold up", past: "held up", part: "held up", de: "hochhalten" },
+            { id: 39, page: 292, inf: "to hurt", past: "hurt", part: "hurt", de: "wehtun; verletzen" },
+            { id: 40, page: 292, inf: "to keep", past: "kept", part: "kept", de: "(be)behalten" },
+            { id: 41, page: 292, inf: "to know", past: "knew", part: "known", de: "kennen; wissen" },
+
+            // Seite 293 (42 - 83)
+            { id: 42, page: 293, inf: "to lead", past: "led", part: "led", de: "führen" },
+            { id: 43, page: 293, inf: "to learn", past: "learnt/learned", part: "learnt/learned", de: "lernen; erfahren" },
+            { id: 44, page: 293, inf: "to leave", past: "left", part: "left", de: "verlassen" },
+            { id: 45, page: 293, inf: "to let", past: "let", part: "let", de: "lassen" },
+            { id: 46, page: 293, inf: "to lie", past: "lay", part: "lain", de: "liegen; sich hinlegen" },
+            { id: 47, page: 293, inf: "to light", past: "lit", part: "lit", de: "anzünden" },
+            { id: 48, page: 293, inf: "to lose", past: "lost", part: "lost", de: "verlieren" },
+            { id: 49, page: 293, inf: "to make", past: "made", part: "made", de: "machen" },
+            { id: 50, page: 293, inf: "to mean", past: "meant", part: "meant", de: "bedeuten; meinen" },
+            { id: 51, page: 293, inf: "to meet", past: "met", part: "met", de: "(sich) treffen" },
+            { id: 52, page: 293, inf: "to pay", past: "paid", part: "paid", de: "(be)zahlen" },
+            { id: 53, page: 293, inf: "to put", past: "put", part: "put", de: "legen; setzen; stellen" },
+            { id: 54, page: 293, inf: "to read", past: "read", part: "read", de: "lesen" },
+            { id: 55, page: 293, inf: "to ride", past: "rode", part: "ridden", de: "fahren; reiten" },
+            { id: 56, page: 293, inf: "to ring (up)", past: "rang (up)", part: "rung (up)", de: "anrufen" },
+            { id: 57, page: 293, inf: "to run", past: "ran", part: "run", de: "rennen" },
+            { id: 58, page: 293, inf: "to say", past: "said", part: "said", de: "sagen" },
+            { id: 59, page: 293, inf: "to see", past: "saw", part: "seen", de: "sehen" },
+            { id: 60, page: 293, inf: "to sell", past: "sold", part: "sold", de: "verkaufen" },
+            { id: 61, page: 293, inf: "to send", past: "sent", part: "sent", de: "(zu)schicken" },
+            { id: 62, page: 293, inf: "to set off", past: "set off", part: "set off", de: "aufbrechen; loslaufen" },
+            { id: 63, page: 293, inf: "to shoot off", past: "shot off", part: "shot off", de: "losschießen" },
+            { id: 64, page: 293, inf: "to show", past: "showed", part: "shown", de: "zeigen" },
+            { id: 65, page: 293, inf: "to sing", past: "sang", part: "sung", de: "singen" },
+            { id: 66, page: 293, inf: "to sit", past: "sat", part: "sat", de: "sitzen" },
+            { id: 67, page: 293, inf: "to sleep", past: "slept", part: "slept", de: "schlafen" },
+            { id: 68, page: 293, inf: "to smell", past: "smelt/smelled", part: "smelt/smelled", de: "riechen" },
+            { id: 69, page: 293, inf: "to speak", past: "spoke", part: "spoken", de: "sprechen" },
+            { id: 70, page: 293, inf: "to spend", past: "spent", part: "spent", de: "ausgeben (Geld); verbringen (Zeit)" },
+            { id: 71, page: 293, inf: "to spoil", past: "spoilt/spoiled", part: "spoilt/spoiled", de: "ruinieren" },
+            { id: 72, page: 293, inf: "to stand", past: "stood", part: "stood", de: "stehen" },
+            { id: 73, page: 293, inf: "to steal", past: "stole", part: "stolen", de: "stehlen" },
+            { id: 74, page: 293, inf: "to swim", past: "swam", part: "swum", de: "schwimmen" },
+            { id: 75, page: 293, inf: "to take", past: "took", part: "taken", de: "(mit)nehmen" },
+            { id: 76, page: 293, inf: "to tell", past: "told", part: "told", de: "erzählen; sagen" },
+            { id: 77, page: 293, inf: "to think", past: "thought", part: "thought", de: "denken; glauben; meinen" },
+            { id: 78, page: 293, inf: "to throw", past: "threw", part: "thrown", de: "werfen" },
+            { id: 79, page: 293, inf: "to understand", past: "understood", part: "understood", de: "verstehen" },
+            { id: 80, page: 293, inf: "to wake up", past: "woke up", part: "woken up", de: "aufwachen; aufwecken" },
+            { id: 81, page: 293, inf: "to wear", past: "wore", part: "worn", de: "tragen (Kleidung)" },
+            { id: 82, page: 293, inf: "to win", past: "won", part: "won", de: "gewinnen" },
+            { id: 83, page: 293, inf: "to write", past: "wrote", part: "written", de: "schreiben" }
+        ];
+
+        /**
+         * Application State & LocalStorage Persistence
+         */
+        const STORAGE_KEY = 'irregular_verbs_trainer_292_293_v1';
+
+        let state = {
+            mode: 'trainer', // 'trainer' | 'flashcards' | 'table'
+            scope: 'all',    // 'all' | '292' | '293' | 'unsure'
+            direction: 'standard', // 'standard' | 'pro'
+            points: 0,
+            streak: 0,
+            masteredIds: [], // Array of verb IDs
+            unsureIds: [],   // Array of verb IDs
+            // Current Trainer state
+            currentTrainerVerb: null,
+            trainerChecked: false,
+            lastTrainerVerbId: null,
+            // Flashcards state
+            fcDeck: [],
+            fcIndex: 0,
+            fcFlipped: false
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.points = parsed.points || 0;
+                    state.streak = parsed.streak || 0;
+                    state.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+                    state.unsureIds = Array.isArray(parsed.unsureIds) ? parsed.unsureIds : [];
+                }
+            } catch (e) {
+                console.warn('Konnte Spielstand nicht aus localStorage laden:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    points: state.points,
+                    streak: state.streak,
+                    masteredIds: state.masteredIds,
+                    unsureIds: state.unsureIds
+                }));
+            } catch (e) {
+                console.warn('Konnte Spielstand nicht speichern:', e);
+            }
+            updateStatsUI();
+        }
+
+        /**
+         * Filtering Helper
+         */
+        function getFilteredVerbs() {
+            if (state.scope === '292') {
+                return VERBS_DATA.filter(v => v.page === 292);
+            }
+            if (state.scope === '293') {
+                return VERBS_DATA.filter(v => v.page === 293);
+            }
+            if (state.scope === 'unsure') {
+                const unsure = VERBS_DATA.filter(v => state.unsureIds.includes(v.id));
+                return unsure.length > 0 ? unsure : VERBS_DATA;
+            }
+            return VERBS_DATA;
+        }
+
+        /**
+         * Update Top Stats & Badges
+         */
+        function updateStatsUI() {
+            document.getElementById('stat-streak').textContent = state.streak;
+            document.getElementById('stat-points').textContent = state.points;
+            document.getElementById('stat-mastered').textContent = state.masteredIds.length;
+
+            const pct = Math.round((state.masteredIds.length / VERBS_DATA.length) * 100);
+            document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+            // Update unsure count in dropdown
+            const unsureOpt = document.querySelector('#scope-select option[value="unsure"]');
+            if (unsureOpt) {
+                unsureOpt.textContent = `Nur unsichere / markierte Verben (${state.unsureIds.length})`;
+            }
+        }
+
+        /**
+         * Mode & Scope Switching
+         */
+        function switchMode(newMode) {
+            state.mode = newMode;
+
+            // Update Tab Styles
+            ['trainer', 'flashcards', 'table'].forEach(m => {
+                const btn = document.getElementById(`tab-${m}`);
+                const view = document.getElementById(`view-${m}`);
+                if (m === newMode) {
+                    btn.className = 'tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all bg-white text-petrol-700 shadow-sm';
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = 'tab-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+                    view.classList.add('hidden');
+                }
+            });
+
+            if (newMode === 'flashcards') {
+                initFlashcardDeck();
+            } else if (newMode === 'table') {
+                renderTable();
+            } else if (newMode === 'trainer') {
+                if (!state.currentTrainerVerb) nextTrainerVerb();
+            }
+        }
+
+        function changeScope(newScope) {
+            if (newScope === 'unsure' && state.unsureIds.length === 0) {
+                // Fallback gracefully if none marked yet
+                state.scope = 'all';
+                document.getElementById('scope-select').value = 'all';
+                showToast('Du hast noch keine unsicheren Verben markiert. Es werden alle Verben angezeigt.');
+            } else {
+                state.scope = newScope;
+            }
+
+            if (state.mode === 'trainer') {
+                nextTrainerVerb();
+            } else if (state.mode === 'flashcards') {
+                initFlashcardDeck();
+            } else if (state.mode === 'table') {
+                renderTable();
+            }
+        }
+
+        function setTrainerDirection(dir) {
+            state.direction = dir;
+            const btnStd = document.getElementById('dir-standard');
+            const btnPro = document.getElementById('dir-pro');
+
+            if (dir === 'standard') {
+                btnStd.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-petrol-700 shadow-sm transition';
+                btnPro.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+            } else {
+                btnPro.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-petrol-700 shadow-sm transition';
+                btnStd.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+            }
+            setupTrainerCard();
+        }
+
+        /**
+         * Web Speech API (Text-to-Speech)
+         */
+        function speakEnglish(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            // Clean slash alternatives for natural reading (e.g. "was/were" -> "was, were")
+            const cleanText = text
+                .replace(/\//g, ', ')
+                .replace(/\(up\)/g, 'up')
+                .trim();
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'en-GB';
+            utterance.rate = 0.92;
+
+            const voices = window.speechSynthesis.getVoices();
+            const enVoice = voices.find(v => v.lang.includes('en-GB')) || voices.find(v => v.lang.includes('en'));
+            if (enVoice) utterance.voice = enVoice;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakCurrentTrainerVerb() {
+            if (!state.currentTrainerVerb) return;
+            const v = state.currentTrainerVerb;
+            speakEnglish(`${v.inf} ... ${v.past} ... ${v.part}`);
+        }
+
+        function speakField(field) {
+            if (!state.currentTrainerVerb) return;
+            const v = state.currentTrainerVerb;
+            if (field === 'infinitive') speakEnglish(v.inf);
+            if (field === 'past') speakEnglish(v.past);
+            if (field === 'participle') speakEnglish(v.part);
+        }
+
+        function speakCurrentFlashcard() {
+            const v = state.fcDeck[state.fcIndex];
+            if (!v) return;
+            speakEnglish(`${v.inf} ... ${v.past} ... ${v.part}`);
+        }
+
+        /**
+         * Tolerant Answer Validation Logic
+         * Akzeptiert:
+         * - Groß-/Kleinschreibung & überflüssige Leerzeichen egal
+         * - Alternativen mit Schrägstrich (z.B. "learnt/learned" -> "learnt", "learned" oder "learnt/learned")
+         * - Optionale Klammern wie "(up)" bei "ring (up)" -> "ring", "ring up" oder "ring (up)"
+         * - Optionales "to " beim Infinitiv ("go" oder "to go")
+         */
+        function normalizeStr(s) {
+            return s.toLowerCase().trim().replace(/\s+/g, ' ');
+        }
+
+        function getValidVariants(expectedRaw, isInfinitive = false) {
+            const variants = new Set();
+            const clean = normalizeStr(expectedRaw);
+            variants.add(clean);
+
+            // Handle slash alternatives (e.g. "was/were", "learnt/learned", "got/gotten")
+            if (clean.includes('/')) {
+                const parts = clean.split('/').map(p => p.trim());
+                parts.forEach(p => variants.add(p));
+                variants.add(parts.join(' / '));
+                variants.add(parts.join(', '));
+                variants.add(parts.join(' or '));
+            }
+
+            // Handle optional "(up)" in ring (up) / rang (up) / rung (up)
+            Array.from(variants).forEach(v => {
+                if (v.includes('(up)')) {
+                    variants.add(v.replace('(up)', '').trim());
+                    variants.add(v.replace('(up)', 'up').replace(/\s+/g, ' ').trim());
+                }
+            });
+
+            // For infinitive: allow with or without "to "
+            if (isInfinitive) {
+                Array.from(variants).forEach(v => {
+                    if (v.startsWith('to ')) {
+                        variants.add(v.slice(3).trim());
+                    } else {
+                        variants.add('to ' + v);
+                    }
+                });
+            }
+
+            return variants;
+        }
+
+        function isAnswerCorrect(userInput, expectedRaw, isInfinitive = false) {
+            const normUser = normalizeStr(userInput);
+            if (!normUser) return false;
+            const validSet = getValidVariants(expectedRaw, isInfinitive);
+            return validSet.has(normUser);
+        }
+
+        /**
+         * ==================== TRAINER LOGIC ====================
+         */
+        function nextTrainerVerb() {
+            const pool = getFilteredVerbs();
+            document.getElementById('trainer-pool-info').textContent = `Pool: ${pool.length} Verben`;
+
+            // Weighted selection: unsure verbs have 3x higher chance, unmastered 2x
+            let weightedPool = [];
+            pool.forEach(v => {
+                if (pool.length > 1 && v.id === state.lastTrainerVerbId) return;
+                let weight = 1;
+                if (state.unsureIds.includes(v.id)) weight = 4;
+                else if (!state.masteredIds.includes(v.id)) weight = 2;
+
+                for (let i = 0; i < weight; i++) {
+                    weightedPool.push(v);
+                }
+            });
+
+            if (weightedPool.length === 0) weightedPool = pool;
+            const randomVerb = weightedPool[Math.floor(Math.random() * weightedPool.length)];
+            state.currentTrainerVerb = randomVerb;
+            state.lastTrainerVerbId = randomVerb.id;
+            state.trainerChecked = false;
+
+            setupTrainerCard();
+        }
+
+        function setupTrainerCard() {
+            const v = state.currentTrainerVerb;
+            if (!v) return;
+
+            state.trainerChecked = false;
+
+            // Update Header & Badges
+            document.getElementById('trainer-page-badge').textContent = `Seite ${v.page}`;
+            document.getElementById('trainer-german').textContent = v.de;
+
+            const isMastered = state.masteredIds.includes(v.id);
+            const isUnsure = state.unsureIds.includes(v.id);
+            document.getElementById('trainer-verb-status').textContent = isUnsure
+                ? '⚠️ Als unsicher markiert'
+                : (isMastered ? '✅ Bereits gemeistert' : '🆕 Noch offen');
+
+            updateTrainerStarBtn();
+
+            // Reset Inputs
+            const inpInf = document.getElementById('input-infinitive');
+            const inpPast = document.getElementById('input-past');
+            const inpPart = document.getElementById('input-participle');
+
+            [inpInf, inpPast, inpPart].forEach(inp => {
+                inp.disabled = false;
+                inp.className = 'w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white text-base sm:text-lg font-semibold text-slate-800 focus:outline-none focus:border-petrol-500 transition';
+            });
+
+            ['hint-infinitive', 'hint-past', 'hint-participle'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('hidden');
+                el.textContent = '';
+            });
+
+            if (state.direction === 'standard') {
+                inpInf.value = v.inf;
+                inpInf.readOnly = true;
+                inpInf.classList.add('bg-slate-100', 'text-slate-600', 'cursor-default');
+                inpPast.value = '';
+                inpPart.value = '';
+                setTimeout(() => inpPast.focus(), 30);
+            } else {
+                inpInf.value = '';
+                inpInf.readOnly = false;
+                inpPast.value = '';
+                inpPart.value = '';
+                setTimeout(() => inpInf.focus(), 30);
+            }
+
+            // Reset Feedback & Buttons
+            document.getElementById('trainer-feedback').classList.add('hidden');
+            document.getElementById('btn-check').classList.remove('hidden');
+            document.getElementById('btn-skip').classList.remove('hidden');
+            document.getElementById('btn-next').classList.add('hidden');
+        }
+
+        function handleTrainerSubmit(e) {
+            e.preventDefault();
+            if (!state.trainerChecked) {
+                checkTrainerAnswer();
+            } else {
+                nextTrainerVerb();
+            }
+        }
+
+        function checkTrainerAnswer() {
+            if (state.trainerChecked) return;
+            const v = state.currentTrainerVerb;
+            if (!v) return;
+
+            const inpInf = document.getElementById('input-infinitive');
+            const inpPast = document.getElementById('input-past');
+            const inpPart = document.getElementById('input-participle');
+
+            const infOk = state.direction === 'standard' ? true : isAnswerCorrect(inpInf.value, v.inf, true);
+            const pastOk = isAnswerCorrect(inpPast.value, v.past, false);
+            const partOk = isAnswerCorrect(inpPart.value, v.part, false);
+
+            // Style each input
+            if (state.direction === 'pro') {
+                styleInputResult(inpInf, 'hint-infinitive', infOk, v.inf);
+            }
+            styleInputResult(inpPast, 'hint-past', pastOk, v.past);
+            styleInputResult(inpPart, 'hint-participle', partOk, v.part);
+
+            const allCorrect = infOk && pastOk && partOk;
+            state.trainerChecked = true;
+
+            const fbBox = document.getElementById('trainer-feedback');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbSol = document.getElementById('feedback-solution');
+
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+            if (allCorrect) {
+                state.streak += 1;
+                const bonus = state.direction === 'pro' ? 15 : 10;
+                state.points += bonus;
+
+                if (!state.masteredIds.includes(v.id)) {
+                    state.masteredIds.push(v.id);
+                }
+                // Remove from unsure if answered correctly
+                state.unsureIds = state.unsureIds.filter(id => id !== v.id);
+
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                fbIcon.textContent = '🎉';
+                fbTitle.textContent = `Richtig! +${bonus} Punkte`;
+                fbSol.textContent = `${v.inf} – ${v.past} – ${v.part} (${v.de})`;
+            } else {
+                state.streak = 0;
+                if (!state.unsureIds.includes(v.id)) {
+                    state.unsureIds.push(v.id);
+                }
+
+                fbBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+                fbIcon.textContent = '💡';
+                fbTitle.textContent = 'Nicht ganz richtig – schau dir die Lösung an:';
+                fbSol.innerHTML = `Lösung: <strong>${v.inf}</strong> – <strong>${v.past}</strong> – <strong>${v.part}</strong>`;
+            }
+
+            updateTrainerStarBtn();
+            saveState();
+
+            // Toggle Buttons
+            document.getElementById('btn-check').classList.add('hidden');
+            document.getElementById('btn-skip').classList.add('hidden');
+            const btnNext = document.getElementById('btn-next');
+            btnNext.classList.remove('hidden');
+            btnNext.focus();
+        }
+
+        function styleInputResult(inputEl, hintId, isOk, correctText) {
+            inputEl.readOnly = true;
+            inputEl.classList.remove('border-slate-200', 'focus:border-petrol-500', 'bg-white');
+            if (isOk) {
+                inputEl.classList.add('border-emerald-500', 'bg-emerald-50/60', 'text-emerald-900');
+            } else {
+                inputEl.classList.add('border-rose-500', 'bg-rose-50/60', 'text-rose-900');
+                const hintEl = document.getElementById(hintId);
+                hintEl.textContent = `Richtig: ${correctText}`;
+                hintEl.classList.remove('hidden');
+            }
+        }
+
+        function toggleMarkCurrentVerb() {
+            const v = state.currentTrainerVerb;
+            if (!v) return;
+            toggleUnsureById(v.id);
+            updateTrainerStarBtn();
+        }
+
+        function updateTrainerStarBtn() {
+            const v = state.currentTrainerVerb;
+            if (!v) return;
+            const isUnsure = state.unsureIds.includes(v.id);
+            const btn = document.getElementById('trainer-star-btn');
+            const icon = document.getElementById('trainer-star-icon');
+
+            if (isUnsure) {
+                icon.textContent = '★';
+                btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-700');
+                btn.classList.remove('border-slate-200', 'text-slate-600');
+            } else {
+                icon.textContent = '☆';
+                btn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-700');
+                btn.classList.add('border-slate-200', 'text-slate-600');
+            }
+        }
+
+        /**
+         * ==================== FLASHCARDS LOGIC ====================
+         */
+        function initFlashcardDeck() {
+            const pool = [...getFilteredVerbs()];
+            // Prioritize unsure verbs at the front
+            pool.sort((a, b) => {
+                const aUnsure = state.unsureIds.includes(a.id) ? 0 : 1;
+                const bUnsure = state.unsureIds.includes(b.id) ? 0 : 1;
+                return aUnsure - bUnsure;
+            });
+            state.fcDeck = pool;
+            state.fcIndex = 0;
+            state.fcFlipped = false;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            for (let i = state.fcDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [state.fcDeck[i], state.fcDeck[j]] = [state.fcDeck[j], state.fcDeck[i]];
+            }
+            state.fcIndex = 0;
+            state.fcFlipped = false;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            if (!state.fcDeck.length) return;
+            const v = state.fcDeck[state.fcIndex];
+            const inner = document.getElementById('flashcard-inner');
+
+            if (state.fcFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+
+            document.getElementById('fc-counter').textContent = `Karte ${state.fcIndex + 1} von ${state.fcDeck.length}`;
+
+            const englishFirst = document.getElementById('fc-english-first').checked;
+            const isUnsure = state.unsureIds.includes(v.id);
+            document.getElementById('fc-front-star').textContent = isUnsure ? '★' : '';
+
+            if (englishFirst) {
+                document.getElementById('fc-front-badge').textContent = `Seite ${v.page} • Infinitive`;
+                document.getElementById('fc-front-sub').textContent = 'Bedeutung & Past-Formen überlegen';
+                document.getElementById('fc-front-text').textContent = v.inf;
+            } else {
+                document.getElementById('fc-front-badge').textContent = `Seite ${v.page} • Deutsch`;
+                document.getElementById('fc-front-sub').textContent = 'Wie lauten die 3 englischen Formen?';
+                document.getElementById('fc-front-text').textContent = v.de;
+            }
+
+            // Back content
+            document.getElementById('fc-back-german').textContent = `${v.de} (S. ${v.page})`;
+            document.getElementById('fc-infinitive').textContent = v.inf;
+            document.getElementById('fc-past').textContent = v.past;
+            document.getElementById('fc-participle').textContent = v.part;
+        }
+
+        function flipFlashcard() {
+            state.fcFlipped = !state.fcFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (state.fcFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function rateFlashcard(known) {
+            const v = state.fcDeck[state.fcIndex];
+            if (!v) return;
+
+            if (known) {
+                state.points += 5;
+                if (!state.masteredIds.includes(v.id)) {
+                    state.masteredIds.push(v.id);
+                }
+                state.unsureIds = state.unsureIds.filter(id => id !== v.id);
+                state.fcIndex = (state.fcIndex + 1) % state.fcDeck.length;
+            } else {
+                if (!state.unsureIds.includes(v.id)) {
+                    state.unsureIds.push(v.id);
+                }
+                // Re-insert card 3 positions later in the deck for Spaced Repetition
+                const currentCard = state.fcDeck.splice(state.fcIndex, 1)[0];
+                const insertPos = Math.min(state.fcIndex + 3, state.fcDeck.length);
+                state.fcDeck.splice(insertPos, 0, currentCard);
+                if (state.fcIndex >= state.fcDeck.length) state.fcIndex = 0;
+            }
+
+            state.fcFlipped = false;
+            saveState();
+            renderFlashcard();
+        }
+
+        /**
+         * ==================== REFERENCE TABLE LOGIC ====================
+         */
+        function renderTable() {
+            const tbody = document.getElementById('verbs-table-body');
+            const query = normalizeStr(document.getElementById('table-search').value || '');
+            let list = getFilteredVerbs();
+
+            if (query) {
+                list = list.filter(v =>
+                    v.inf.toLowerCase().includes(query) ||
+                    v.past.toLowerCase().includes(query) ||
+                    v.part.toLowerCase().includes(query) ||
+                    v.de.toLowerCase().includes(query)
+                );
+            }
+
+            document.getElementById('table-count').textContent = `${list.length} Verben`;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 font-medium">
+                            Keine Verben für diese Suche gefunden.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = list.map(v => {
+                const isUnsure = state.unsureIds.includes(v.id);
+                const isMastered = state.masteredIds.includes(v.id);
+                const rowBg = isUnsure ? 'bg-amber-50/50 hover:bg-amber-50' : 'hover:bg-petrol-50/40';
+
+                return `
+                    <tr class="${rowBg} transition">
+                        <td class="py-3 px-4 text-center text-xs font-semibold text-slate-400">
+                            ${v.id}
+                            <span class="block text-[10px] text-slate-300">S.${v.page}</span>
+                        </td>
+                        <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${v.inf}</td>
+                        <td class="py-3 px-4 font-semibold text-petrol-700 whitespace-nowrap">${v.past}</td>
+                        <td class="py-3 px-4 font-semibold text-petrol-900 whitespace-nowrap">${v.part}</td>
+                        <td class="py-3 px-4 text-slate-600">${v.de}</td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                <button onclick="speakEnglish('${v.inf.replace(/'/g, "\\'")}, ${v.past.replace(/'/g, "\\'")}, ${v.part.replace(/'/g, "\\'")}')"
+                                    class="p-1.5 rounded-lg text-slate-500 hover:text-petrol-700 hover:bg-petrol-100/70 transition" title="Vorlesen">
+                                    🔊
+                                </button>
+                                <button onclick="toggleUnsureFromTable(${v.id})"
+                                    class="p-1.5 rounded-lg transition ${isUnsure ? 'text-amber-500 bg-amber-100/70' : 'text-slate-300 hover:text-amber-400'}"
+                                    title="${isUnsure ? 'Markierung entfernen' : 'Als unsicher markieren'}">
+                                    ${isUnsure ? '★' : '☆'}
+                                </button>
+                                ${isMastered ? '<span class="text-xs text-emerald-500 ml-0.5" title="Gemeistert">✓</span>' : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function toggleUnsureById(id) {
+            if (state.unsureIds.includes(id)) {
+                state.unsureIds = state.unsureIds.filter(item => item !== id);
+            } else {
+                state.unsureIds.push(id);
+            }
+            saveState();
+        }
+
+        function toggleUnsureFromTable(id) {
+            toggleUnsureById(id);
+            renderTable();
+        }
+
+        /**
+         * ==================== MODAL & UTILITIES ====================
+         */
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetProgress() {
+            state.points = 0;
+            state.streak = 0;
+            state.masteredIds = [];
+            state.unsureIds = [];
+            if (state.scope === 'unsure') {
+                state.scope = 'all';
+                document.getElementById('scope-select').value = 'all';
+            }
+            saveState();
+            closeResetModal();
+            if (state.mode === 'trainer') nextTrainerVerb();
+            if (state.mode === 'flashcards') initFlashcardDeck();
+            if (state.mode === 'table') renderTable();
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl z-50 fade-in';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        // Keyboard shortcuts for Flashcards & Trainer
+        document.addEventListener('keydown', (e) => {
+            if (state.mode === 'flashcards') {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipFlashcard();
+                } else if (e.key === 'ArrowRight' || e.key === '2') {
+                    rateFlashcard(true);
+                } else if (e.key === 'ArrowLeft' || e.key === '1') {
+                    rateFlashcard(false);
+                }
+            } else if (state.mode === 'trainer' && e.key === 'Enter') {
+                // Ensure Enter works reliably even if focus is on body after checking
+                if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+                    e.preventDefault();
+                    if (!state.trainerChecked) checkTrainerAnswer();
+                    else nextTrainerVerb();
+                }
+            }
+        });
+
+        // Initialize App on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateStatsUI();
+            nextTrainerVerb();
+        });
+    </script>
+</body>
+</html>
