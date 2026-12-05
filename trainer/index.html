@@ -315,6 +315,9 @@
                             <button type="button" id="btn-skip" onclick="nextTrainerVerb()" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition">
                                 Überspringen
                             </button>
+                            <button type="button" id="btn-retry" onclick="setupTrainerCard()" class="hidden flex-1 sm:flex-initial px-4 py-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm transition">
+                                Nochmal versuchen
+                            </button>
                             <button type="button" id="btn-check" onclick="checkTrainerAnswer()" class="flex-1 sm:flex-initial px-7 py-3 rounded-xl bg-petrol-600 hover:bg-petrol-700 text-white font-bold text-sm shadow-md shadow-petrol-600/20 transition">
                                 Überprüfen
                             </button>
@@ -875,21 +878,16 @@
             document.getElementById('trainer-page-badge').textContent = `Seite ${v.page}`;
             document.getElementById('trainer-german').textContent = v.de;
 
-            const isMastered = state.masteredIds.includes(v.id);
-            const isUnsure = state.unsureIds.includes(v.id);
-            document.getElementById('trainer-verb-status').textContent = isUnsure
-                ? '⚠️ Als unsicher markiert'
-                : (isMastered ? '✅ Bereits gemeistert' : '🆕 Noch offen');
-
-            updateTrainerStarBtn();
-
-            // Reset Inputs
+            // Reset Inputs: explizit disabled & readOnly zurücksetzen
             const inpInf = document.getElementById('input-infinitive');
             const inpPast = document.getElementById('input-past');
             const inpPart = document.getElementById('input-participle');
 
             [inpInf, inpPast, inpPart].forEach(inp => {
                 inp.disabled = false;
+                inp.readOnly = false;
+                inp.removeAttribute('disabled');
+                inp.removeAttribute('readonly');
                 inp.className = 'w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white text-base sm:text-lg font-semibold text-slate-800 focus:outline-none focus:border-petrol-500 transition';
             });
 
@@ -902,22 +900,24 @@
             if (state.direction === 'standard') {
                 inpInf.value = v.inf;
                 inpInf.readOnly = true;
+                inpInf.classList.remove('bg-white', 'focus:border-petrol-500');
                 inpInf.classList.add('bg-slate-100', 'text-slate-600', 'cursor-default');
                 inpPast.value = '';
                 inpPart.value = '';
-                setTimeout(() => inpPast.focus(), 30);
+                requestAnimationFrame(() => inpPast.focus());
             } else {
                 inpInf.value = '';
                 inpInf.readOnly = false;
                 inpPast.value = '';
                 inpPart.value = '';
-                setTimeout(() => inpInf.focus(), 30);
+                requestAnimationFrame(() => inpInf.focus());
             }
 
             // Reset Feedback & Buttons
             document.getElementById('trainer-feedback').classList.add('hidden');
             document.getElementById('btn-check').classList.remove('hidden');
             document.getElementById('btn-skip').classList.remove('hidden');
+            document.getElementById('btn-retry').classList.add('hidden');
             document.getElementById('btn-next').classList.add('hidden');
         }
 
@@ -993,6 +993,9 @@
             // Toggle Buttons
             document.getElementById('btn-check').classList.add('hidden');
             document.getElementById('btn-skip').classList.add('hidden');
+            if (!allCorrect) {
+                document.getElementById('btn-retry').classList.remove('hidden');
+            }
             const btnNext = document.getElementById('btn-next');
             btnNext.classList.remove('hidden');
             btnNext.focus();
@@ -1263,11 +1266,15 @@
                     rateFlashcard(false);
                 }
             } else if (state.mode === 'trainer' && e.key === 'Enter') {
-                // Ensure Enter works reliably even if focus is on body after checking
-                if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+                const active = document.activeElement;
+                // Wenn Fokus nicht auf einem Button liegt (Buttons lösen bei Enter bereits nativ click aus)
+                if (!active || active.tagName !== 'BUTTON') {
                     e.preventDefault();
-                    if (!state.trainerChecked) checkTrainerAnswer();
-                    else nextTrainerVerb();
+                    if (!state.trainerChecked) {
+                        checkTrainerAnswer();
+                    } else {
+                        nextTrainerVerb();
+                    }
                 }
             }
         });
